@@ -1,0 +1,217 @@
+= Willkommen im IoT-Challenge Wiki! =
+
+== Kontakt ==
+
+=== Mail ===
+
+Wir stehen über die folgende Mailadresse für Fragen zur Verfügung: info@iot-challenge.rocks
+
+=== Sprechstunde ===
+
+Folgende Sprechstunden-Termine sind festgesetzt:
+* Dienstag 09.05.2017
+* Donnerstag 11.05.2017
+* Montag 15.05.2017
+
+Die Sprechstunden finden in den Räumlichkeiten von Method Park, Wetterkreuz 19a, in Erlangen statt. Zwischen 9 und 17 Uhr ist jemand da!
+
+== Jedes Team erhält ==
+
+=== Controller ===
+
+* [https://www.raspberrypi.org/products/pi-zero-w/ '''Raspberry Pi Zero W''']
+** [https://www.raspberrypi.org/blog/gpio-zero-a-friendly-python-api-for-physical-computing/ GPIO Lib fuer den Pi Zero], mit ganz vielen [https://gpiozero.readthedocs.io/en/stable/recipes.html Beispielen]
+** SD-Karte mit aktuellem [https://learn.adafruit.com/introducing-the-raspberry-pi-zero/setting-up-your-sd-card  Raspbian] liegt bei
+** Netzteil Pi - Stromversorgung für den Pi
+** Adapter Mini HDMI auf HDMI - Zum Anschluss eines Monitors an den Raspberry Pi
+** Adapter Micro USB auf USB - Zum Anschluss von Maus und Tastatur
+** Micro-USB-Kabel
+** '''Zugang:''' SSH ist auf allen Pis aktiviert und sollte mittels eines SSH-Clients (unter Windows z.B. mit Putty) unter raspberrypi.local erreichbar. Username: pi Passwort: raspberry
+** '''Wifi''': Entweder schliesst ihr den Pi mittels HDMI an einen Bildschirm an, und konfiguriert das WLAN via Tastatur und Maus. Oder ihr nehmt die SD-Karte und editiert die die Datei ''etc/wpa_supplicant/wpa_supplicant.conf'' und fuegt folgendes an das Ende der Datei hinzu:
+ network={
+ 	ssid="Name deines WLANs"
+ 	psk="das passwort"
+  	key_mgmt=WPA-PSK
+ } 
+
+* '''Photon Starter Kit''' (1)
+** https://docs.particle.io/guide/getting-started/intro/photon/
+** IDE https://github.com/spark/particle-dev-app (benoetigt den Editor [https://github.com/atom/atom Atom])
+* '''Photon Powershield''' (1)
+** Mit dem Powershield kann das Photon mit USB oder einem Netzteil mit Strom versorgt werden. Zusätzlich kann ein kleiner LiPo 3.7V Akku angeschlossen werden, der bei externer Spannungsversorgung geladen wird
+** https://docs.particle.io/datasheets/particle-shields/#power-shield
+
+=== Sensoren ===
+
+Sensoren erzeugen aus einer Messgröße (Gewicht, Temperatur, Position, ...) eine elektrische Information. Grundsätzlich unterscheidet man dabei analoge und digitale Sensoren. 
+
+Die analogen Sensoren benötigen drei Pins, Versorgungsspannung (VCC), Masse (GND) und dann noch einen eigentlich Ausgangspin mit dem analogen(kontinuierlichen) Spannungssignal. Der Signalpin wird dann an einen Analog/Digital-Wandlerpin des Controllers angeschlossen. '''Wichtig!:''' Der Raspi hat keinen ADC-Pin, d.h. diese Sensoren funktionieren nur mit dem Photon. 
+
+Die digitalen Sensoren sind im Grunde schon wieder kleine Computer, die den gemessenen Wert als Folge von Nullen und Einsen übertragen. Hierzu wird ein Protokoll benötigt um die Daten im Controller wieder richtig deuten zu können. Das heute mit Abstand gängigste Übertragungsprotokoll für Sensoren ist I2C (sprich: I-Quadrat-C) und benötigt 4 Pins: VCC, GND wie gehabt sowie SCL (clock oder takt) und SDA (serial data, die eigentlichen Nullen und Einsen). Diese Sensoren können sowohl am Raspi und am Photon eingesetzt werden, wenn die entsprechenden '''Pinouts''' beachtet werden:
+* [https://pinout.xyz/ Raspberry Pi] pinout
+* [https://docs.particle.io/datasheets/photon-datasheet/#pin-and-button-definition Photon] pinout
+
+Folgende Sensoren befinden sich in jedem Kit:
+* '''Bewegungsmelder''': [http://www.exp-tech.de/seeed-studio-pir-motion-sensor-large-lens-version Datenblatt]
+** Ein Bewegungsmelder erzeugt ein binäres (AN/AUS) Signal, sobald er in seinem Aktionsfeld eine Bewegung registriert
+** Mehr Infos sind im [http://wiki.seeed.cc/Grove-PIR_Motion_Sensor/#with-raspberry-pi Wiki] des Herstellers zu finden
+** Beispiel für den Pi: https://www.raspberrypi.org/learning/parent-detector/worksheet/
+** Beispielprogramm für Arduino auf [https://github.com/Seeed-Studio/PIR_Motion_Sensor Github]
+** Verkabelung:
+*** GND mit GND
+*** VCC mit einem 3v3 oder 5v Pin
+*** OUT mit D0 (Particle) oder GPIO-Pin 4 (Raspberry)
+* '''Beschleunigungssensor''': http://www.exp-tech.de/adafruit-lis3dh-triple-axis-accelerometer-2g-4g-8g-16g 
+** Mit einem Beschleunigungssensor können z.B. Bewegungsmuster (Ruhen, Gehen, Rennen) erkannt werden oder auch wenn etwas fällt, hart aufschlägt oder starken Vibrationen ausgesetzt ist, mehr Infos [https://github.com/adafruit/Adafruit_LIS3DH hier] und [https://learn.adafruit.com/adafruit-lis3dh-triple-axis-accelerometer-breakout hier].
+** Particle library (und Beschreibung der Verkabelung): https://github.com/rickkas7/LIS3DH (ist in der Particle Library vorhanden, einfach nach lis3dh suchen! Inkl. den Beispielen!)
+* Einfaches '''MEMS-Mikrofon''': 
+** Das Mikrofon kann Geräusche (und in engen Grenzen Sprache und Musik) erkennen und erzeugt daraus ein analoges Spannungssignal. Das Signal kann dann mit Hilfe eines ADC (Analog-Digital Conververter) Pins digitalisiert und weiterverarbeitet werden, mehr Infos [http://www.exp-tech.de/adafruit-silicon-mems-microphone-breakout-spw2430 hier].
+** Ein [https://learn.adafruit.com/adafruit-microphone-amplifier-breakout/measuring-sound-levels Beispielprogramm] für Arduino zeigt die Nutzung (beim Particle einfach A0 als Argument fuer analogRead() angeben), und dieses [https://docs.particle.io/guide/getting-started/examples/photon/#intro-2 Beispiel] zeigt, wie man mit dem Photon eine analoge Spannung ausliest 
+** Verkabelung: DC auf A0
+* '''Lichtsensor''' 
+** Ein Lichtsensor ([ http://www.exp-tech.de/adafruit-als-pt19-analog-light-sensor-breakout?___SID=U Infos] gibt ein analoges Spannungssignal als Funktion der gemessenen Lichtmenge (dunkel, hell, richtig hell) aus
+** - auf GND, + auf 3,3V und OUT an einen Analog Pin (z.b. A0)
+* '''Temperatur-/Luftfeuchtigkeitssensor''': http://www.exp-tech.de/adafruit-si7021-temperature-humidity-sensor-breakout-board
+** https://github.com/adafruit/Adafruit_Si7021, ist auch in der Particle Library, einfach das SI7021.INO Beispiel aus der "ADAFRUIT_SI7021" Library verwenden
+** Verkabelung: SDA auf D0 und SCL auf D1
+
+* '''Taster'''
+** Einfacher 'Push'-Button der nur einen GPIO braucht um einen Tastendruck registrieren zu können
+* '''Drehschalter''': [http://www.exp-tech.de/mini-8-way-rotary-selector-switch-sp8t?___SID=U Infos]
+** Der Lautstärkeregler bei den meisten Autoradios ist ein Drehschalter
+
+=== Aktoren === 
+
+Aktoren sind das Gegenstück zu Sensoren und setzen eine digitale Information oder Anweisung in etwas 'reales' um. Das kann etwas so einfaches wie ein Licht sein oder ein Lautsprecher. Auch Motoren um Dinge bewegen zu können, zählen zu den Aktoren wie auch Displays oder Heizplatten usw. 
+
+Wie schon bei den Sensoren gibt es wieder verschiedene Arten. Am einfachsten sind einfache AN/AUS Aktoren wie Lampen oder einfache Motoren. Etwas aufwändiger sind solche die wieder mit einem Protokoll angesprochen werden (Neopixel) oder die zu Betrieb eine analoge Spannung brauchen (Lautsprecher).
+
+
+* 5 Stk '''[https://www.adafruit.com/product/1938 Neopixel]'''
+** Neopixel sind farbige LEDs deren Farbe und Helligkeit frei prgrammiert werden kann
+** Support für Particle ist vorhanden: https://build.particle.io/libs/neopixel/
+** GPIO-Beispiel fuer den Pi: https://gpiozero.readthedocs.io/en/stable/recipes.html#full-color-led
+** '''Particle benoetigt Spannungswandler'''. Der Particle liefert nur 3,3V Spannung, die LED braucht allerdings 5V. Ein [http://www.mouser.de/ProductDetail/Texas-Instruments/SN74AHCT125N/?qs=1wQRf3HkBjyxwrHMwAiMfw==
+ Spannungswandler] bzw. ein [https://www.sparkfun.com/datasheets/Components/LD1117V33.pdf 3,3 auf 5V Spannungsregler] liegt bei. Der Spannungs'''regler''' gibt eigentlich keine 5V aus, der Neopixel funktioniert aber trotzdem..
+** Pinout: https://cdn-shop.adafruit.com/1200x900/1938-05.jpg
+
+* '''Piezo-Buzzer''': http://www.exp-tech.de/piezo-buzzer-ps1240?___SID=U
+** Damit kann ein Warnton erzeugt werden 
+** [http://www.planetarduino.org/?cat=37 Kleines Arduino Beispiel]
+
+* '''OLED''': http://www.exp-tech.de/0-96-inch-oled-a [http://www.waveshare.com/wiki/0.96inch_OLED_(A) Infos]
+** OLEDs sind kleine Displays wie z.B. in Fitness-Trackern die Text oder kleine Grafiken einfarbig darstellen können
+** Das Display wird ueber SPI angesprochen
+** [https://arduino.stackexchange.com/questions/4263/need-help-hooking-up-an-oled-display Beispiel 1] bzw. [https://github.com/TheSauceMan/u8glib-particle/tree/master/firmware Beispiel 2] zeigen den Betrieb am Photon
+** Fuer den Raspberry Pi gibt es auch eine [https://learn.adafruit.com/adafruit-oled-displays-for-raspberry-pi/introduction Anleitung mit Python-Software]
+** Pin Belegung Raspberry:
+*** 6 -> GND
+*** 1 -> VCC
+*** 24 -> CS
+*** 8 -> RES
+*** 10 -> D/C
+*** 23 -> CLK
+*** 19 -> DIN
+
+=== Diverses === 
+
+* Breadboard groß (1) + ein Satz Kabel (Männlich auf Männlich)
+** https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard
+* 5 LEDs (weiss, gruen, gelb, rot, blau)
+* Widerstaende:
+* 5x 220 Ohm
+* 2x 330 Ohm
+* 2x 2 kOhm
+* 2x 1 kOhm
+
+== Im Pool ==
+
+Die Resourcen im Pool stehen den Teams gemeinsam zur Verfügung
+
+=== Controller ===
+
+* Raspberry Pi Zero W mit Netzteil und Adaptern (HDMI, USB) (2)
+** Gehäuse Pi (2)
+** HDMI Kabel (2)
+** Micro-SD Speicherkarte, 16 GB (2)
+
+* Intel Genuino (1) 
+** Das Genuino ist ein leistungsfähiger Arduino-Clone auf dem Arduino-Sketches aus dem Internet direkt lauffähig sein sollten
+
+* NORDIC nRF51 Development Kit (1)
+** Bluetooth LE Board
+** https://www.nordicsemi.com/eng/Products/nRF51-DK
+
+* LightBlue Bean (1)
+** Kleines Bluetooth LE Entwicklunsboard, Arduino-kompatibel
+**https://store.punchthrough.com/collections/bean-family/products/bean
+
+* LinkIt ONE (1)
+** Wearable Development Board
+** GSM, GPRS, Bluetooth, WiFi, GPS
+** https://www.seeedstudio.com/LinkIt-ONE-p-2017.html
+
+* CC2541 SensorTag Development Kit (2)
+** http://www.ti.com/tool/cc2541dk-sensor 
+
+* Arduino Nano (2)
+
+=== Amazon Echo Dot ===
+
+* Amazon Echo Dot (1)
+** Mit dem [https://www.amazon.com/gp/help/customer/display.html?ie=UTF8&nodeId=202011640 Amazon Echo Dot] kann ein sprachbasiertes User Interface umgesetzt werden
+** Beispielprojekt mit Echo Dot und Photon auf [https://www.hackster.io/patriot-iot/alexa-controlled-photon-project-without-alexa-coding-f47d84?ref=part&ref_id=19955&offset=1 hackster.io]
+
+
+=== Pi Kamera ===
+
+* Pi Kamera mit Anschlusskabel (0)
+** Mit der Raspi Kamera können sowohl Bilder als auch Videos aufgezeichnet werden. Ein Einführung in die Programmierung gibt es [https://www.raspberrypi.org/learning/getting-started-with-picamera/ hier]
+
+=== NFC Leser ===
+* '''NFC Leser''' (0)
+** [https://www.adafruit.com/product/364 PN532]
+** auch in der Particle library unterstuetzt!
+
+=== Schrittmotoren ===
+
+* [http://www.instructables.com/id/Control-DC-and-stepper-motors-with-L298N-Dual-Moto/ L298N Motortreiber] (2)
+
+=== Sensoren/Aktoren wie in den Teamkits ===
+
+* Bewegungssensor wie im Teamkit (0)
+* Accelerometer (1)
+* Mikrofon (1)
+* Lichtsensor  (1)
+* Temperatur / Luftfeuchte (1)
+* Taster (5)
+* Buzzer (2)
+* Rotary Switch (2)
+* OLED (1)
+* diverse zusätzlicheSensoren
+* Breadboard groß (2)
+* Micro-USB-Kabel (1)
+
+=== Sonstiges ===
+
+* Thingssee One Developer Kit (1)
+** https://www.thingsee.com/
+
+* Grove Starter Kit for Photon (2)
+** https://www.seeedstudio.com/Grove-Starter-Kit-for-Photon-p-2179.html
+
+* tp-link Smart Wi-Fi Plug HS100 (1)
+** WLAN-steuerbare Steckdose
+
+* EDIMAX Smart Plug Switch SP-1101W (0)
+** WLAN-steuerbare Steckdose
+
+== (Sensor-)Daten austauschen ==
+
+=== Webhooks ===
+
+Um Daten vom Particle "runter" zu kriegen, kann man zum einen die eingebaute "Publish"-Funktionalität mit [https://docs.particle.io/guide/tools-and-features/webhooks/ Webhooks verwenden]. Damit kann man ganz einfach Werte und Daten in die "Particle Cloud" schicken und im [https://console.particle.io/integrations/webhooks/create Webinterface] bestimmte Aktionen konfigurieren, bzw. bestimmte REST-Aufrufe auf bestimmte URLs auszuführen.
+
+=== MQTT ===
+
+MQTT ist quasi '''das''' IoT-Protokoll, genau dafür gedacht, um Sensordaten unter Maschinen auszutauschen. Mit MQTT kann man Nachrichten mit Sensorinformationen an einen MQTT-Broker verschicken, und andere Geräte können diese Nachrichten abonnieren. Particle bringt eine MQTT-Bibliothek mit (siehe das Temperature-Beispiel im Repository!). Und der Raspberry Pi hat einen [https://mosquitto.org/documentation/ mosquitto MQTT-Server], den ihr mittels '''sudo apt-get install mosquitto mosquitto-clients''' installieren könnt. Mittels [https://nodered.org/ Node-RED] kann man bestimmte Aktionen auf der Basis verschiedener MQTT-Nachrichten einleiten. Node RED ist auf dem Raspberry Pi vorinstalliert und kann mittels des Befehls ''node-red-start'' gestartet werden! Fuer MQTT mit Python gibt es natürlich auch [https://pypi.python.org/pypi/paho-mqtt eine Bibliothek].
