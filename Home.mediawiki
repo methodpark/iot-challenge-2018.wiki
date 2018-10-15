@@ -21,7 +21,7 @@ Die Sprechstunden finden in den Räumlichkeiten von Method Park, Wetterkreuz 19a
 
 * [https://www.raspberrypi.org/products/pi-zero-w/ '''Raspberry Pi Zero W''']
 ** [https://www.raspberrypi.org/blog/gpio-zero-a-friendly-python-api-for-physical-computing/ GPIO Lib fuer den Pi Zero], mit ganz vielen [https://gpiozero.readthedocs.io/en/stable/recipes.html Beispielen]
-** SD-Karte mit aktuellem [https://learn.adafruit.com/introducing-the-raspberry-pi-zero/setting-up-your-sd-card  Raspbian] liegt bei
+** SD-Karte mit aktuellem [https://www.raspberrypi.org/downloads/raspbian/  Raspbian] liegt bei (incl. raspian desktop)
 ** Netzteil Pi - Stromversorgung für den Pi
 ** Adapter Mini HDMI auf HDMI - Zum Anschluss eines Monitors an den Raspberry Pi
 ** Adapter Micro USB auf USB - Zum Anschluss von Maus und Tastatur
@@ -33,13 +33,6 @@ Die Sprechstunden finden in den Räumlichkeiten von Method Park, Wetterkreuz 19a
  	psk="das passwort"
   	key_mgmt=WPA-PSK
  } 
-
-* '''Photon Starter Kit''' (1)
-** https://docs.particle.io/guide/getting-started/intro/photon/
-** IDE https://github.com/spark/particle-dev-app (benoetigt den Editor [https://github.com/atom/atom Atom])
-* '''Photon Powershield''' (1)
-** Mit dem Powershield kann das Photon mit USB oder einem Netzteil mit Strom versorgt werden. Zusätzlich kann ein kleiner LiPo 3.7V Akku angeschlossen werden, der bei externer Spannungsversorgung geladen wird
-** https://docs.particle.io/datasheets/particle-shields/#power-shield
 
 === Sensoren ===
 
@@ -89,10 +82,7 @@ Wie schon bei den Sensoren gibt es wieder verschiedene Arten. Am einfachsten sin
 
 * 5 Stk '''[https://www.adafruit.com/product/1938 Neopixel]'''
 ** Neopixel sind farbige LEDs deren Farbe und Helligkeit frei prgrammiert werden kann
-** Support für Particle ist vorhanden: https://build.particle.io/libs/neopixel/
 ** GPIO-Beispiel fuer den Pi: https://gpiozero.readthedocs.io/en/stable/recipes.html#full-color-led
-** '''Particle benoetigt Spannungswandler'''. Der Particle liefert nur 3,3V Spannung, die LED braucht allerdings 5V. Ein [http://www.mouser.de/ProductDetail/Texas-Instruments/SN74AHCT125N/?qs=1wQRf3HkBjyxwrHMwAiMfw==
- Spannungswandler] bzw. ein [https://www.sparkfun.com/datasheets/Components/LD1117V33.pdf 3,3 auf 5V Spannungsregler] liegt bei. Der Spannungs'''regler''' gibt eigentlich keine 5V aus, der Neopixel funktioniert aber trotzdem..
 ** Pinout: https://cdn-shop.adafruit.com/1200x900/1938-05.jpg
 
 * '''Piezo-Buzzer''': http://www.exp-tech.de/piezo-buzzer-ps1240?___SID=U
@@ -102,7 +92,6 @@ Wie schon bei den Sensoren gibt es wieder verschiedene Arten. Am einfachsten sin
 * '''OLED''': http://www.exp-tech.de/0-96-inch-oled-a [http://www.waveshare.com/wiki/0.96inch_OLED_(A) Infos]
 ** OLEDs sind kleine Displays wie z.B. in Fitness-Trackern die Text oder kleine Grafiken einfarbig darstellen können
 ** Das Display wird ueber SPI angesprochen
-** [https://arduino.stackexchange.com/questions/4263/need-help-hooking-up-an-oled-display Beispiel 1] bzw. [https://github.com/TheSauceMan/u8glib-particle/tree/master/firmware Beispiel 2] zeigen den Betrieb am Photon
 ** Fuer den Raspberry Pi gibt es auch eine [https://learn.adafruit.com/adafruit-oled-displays-for-raspberry-pi/introduction Anleitung mit Python-Software]
 ** Pin Belegung Raspberry:
 *** 6 -> GND
@@ -131,30 +120,11 @@ Die Resourcen im Pool stehen den Teams gemeinsam zur Verfügung
 === Controller ===
 
 * Raspberry Pi Zero W mit Netzteil und Adaptern (HDMI, USB) (2)
-** Gehäuse Pi (2)
 ** HDMI Kabel (2)
 ** Micro-SD Speicherkarte, 16 GB (2)
 
-* Intel Genuino (1) 
-** Das Genuino ist ein leistungsfähiger Arduino-Clone auf dem Arduino-Sketches aus dem Internet direkt lauffähig sein sollten
-
-* NORDIC nRF51 Development Kit (1)
-** Bluetooth LE Board
-** https://www.nordicsemi.com/eng/Products/nRF51-DK
-
-* LightBlue Bean (1)
-** Kleines Bluetooth LE Entwicklunsboard, Arduino-kompatibel
-**https://store.punchthrough.com/collections/bean-family/products/bean
-
-* LinkIt ONE (1)
-** Wearable Development Board
-** GSM, GPRS, Bluetooth, WiFi, GPS
-** https://www.seeedstudio.com/LinkIt-ONE-p-2017.html
-
-* CC2541 SensorTag Development Kit (2)
-** http://www.ti.com/tool/cc2541dk-sensor 
-
-* Arduino Nano (2)
+*Raspberry Pi 3+ Starter Kit
+** TODO
 
 === Amazon Echo Dot ===
 
@@ -171,7 +141,6 @@ Die Resourcen im Pool stehen den Teams gemeinsam zur Verfügung
 === NFC Leser ===
 * '''NFC Leser''' (0)
 ** [https://www.adafruit.com/product/364 PN532]
-** auch in der Particle library unterstuetzt!
 
 === Schrittmotoren ===
 
@@ -197,9 +166,6 @@ Die Resourcen im Pool stehen den Teams gemeinsam zur Verfügung
 * Thingssee One Developer Kit (1)
 ** https://www.thingsee.com/
 
-* Grove Starter Kit for Photon (2)
-** https://www.seeedstudio.com/Grove-Starter-Kit-for-Photon-p-2179.html
-
 * tp-link Smart Wi-Fi Plug HS100 (1)
 ** WLAN-steuerbare Steckdose
 
@@ -208,10 +174,11 @@ Die Resourcen im Pool stehen den Teams gemeinsam zur Verfügung
 
 == (Sensor-)Daten austauschen ==
 
-=== Webhooks ===
+=== The Things Network ===
+TTN ist eine Initiative, die flächendeckende Open-Source LoRaWAN abdeckung erreichen will. Neben MethodPark tragen auch die FAU und einige Privatleute bereits zur Abdeckung in Erlangen bei, indem sie den Zugang ins Internet für LoRa Geräte ermöglichen. So kann man zum Beispiel Sensordaten eines Endgerätes (wie dem lopy4) über ein Gateway an TTN schicken und dort darauf zugreifen, oder sich die Daten an ein eigenes Backend weiterleiten lassen. Dabei macht TTN das anmelden im LoRa netz einfach. Man erstellt einen Akkount, dann eine "Applikation" und benutzt den gegebenen Identifier und Kennwort um Daten über ein beliebiges TTN-Gateway im Umkreis an die App zu schicken. In der Code Sektion dieses Repos findest du Beispielcode für den Lopy4 und TTN. Hier ein paar weitere nützliche Links:
 
-Um Daten vom Particle "runter" zu kriegen, kann man zum einen die eingebaute "Publish"-Funktionalität mit [https://docs.particle.io/guide/tools-and-features/webhooks/ Webhooks verwenden]. Damit kann man ganz einfach Werte und Daten in die "Particle Cloud" schicken und im [https://console.particle.io/integrations/webhooks/create Webinterface] bestimmte Aktionen konfigurieren, bzw. bestimmte REST-Aufrufe auf bestimmte URLs auszuführen.
-
+* [https://github.com/ttn-liv/devices/wiki/Getting-started-with-the-PyCom-LoPy einfaches LoRaWAN Lopy beispiel] (für den alten lopy. Achtung auf Korrekten Anschluss der Antenne achten! Nie ohne angeschlossene Antenne Radio-Code ausführen!
+* [https://docs.pycom.io/gettingstarted/registration/lora/ttn#register-a-device Pycom natives Beispiel] (Nano-Gateway mit dem Lopy macht wenig sinn auf große Entfernungen. Lopy ist besser als client-device geeignet)
 === MQTT ===
 
 MQTT ist quasi '''das''' IoT-Protokoll, genau dafür gedacht, um Sensordaten unter Maschinen auszutauschen. Mit MQTT kann man Nachrichten mit Sensorinformationen an einen MQTT-Broker verschicken, und andere Geräte können diese Nachrichten abonnieren. Particle bringt eine MQTT-Bibliothek mit (siehe das Temperature-Beispiel im Repository!). Und der Raspberry Pi hat einen [https://mosquitto.org/documentation/ mosquitto MQTT-Server], den ihr mittels '''sudo apt-get install mosquitto mosquitto-clients''' installieren könnt. Mittels [https://nodered.org/ Node-RED] kann man bestimmte Aktionen auf der Basis verschiedener MQTT-Nachrichten einleiten. Node RED ist auf dem Raspberry Pi vorinstalliert und kann mittels des Befehls ''node-red-start'' gestartet werden! Fuer MQTT mit Python gibt es natürlich auch [https://pypi.python.org/pypi/paho-mqtt eine Bibliothek].
