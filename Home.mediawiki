@@ -175,6 +175,7 @@ Die Resourcen im Pool stehen den Teams gemeinsam zur Verfügung
 == (Sensor-)Daten austauschen ==
 
 === The Things Network ===
+
 TTN ist eine Initiative, die flächendeckende Open-Source LoRaWAN abdeckung erreichen will. Neben MethodPark tragen auch die FAU und einige Privatleute bereits zur Abdeckung in Erlangen bei, indem sie den Zugang ins Internet für LoRa Geräte ermöglichen. So kann man zum Beispiel Sensordaten eines Endgerätes (wie dem lopy4) über ein Gateway an TTN schicken und dort darauf zugreifen, oder sich die Daten an ein eigenes Backend weiterleiten lassen. Dabei macht TTN das anmelden im LoRa netz einfach. Man erstellt einen Akkount, dann eine "Applikation" und benutzt den gegebenen Identifier und Kennwort um Daten über ein beliebiges TTN-Gateway im Umkreis an die App zu schicken. In der Code Sektion dieses Repos findest du Beispielcode für den Lopy4 und TTN. Hier ein paar weitere nützliche Links:
 
 * [https://github.com/ttn-liv/devices/wiki/Getting-started-with-the-PyCom-LoPy einfaches LoRaWAN Lopy beispiel] (für den alten lopy. Achtung auf Korrekten Anschluss der Antenne achten! Nie ohne angeschlossene Antenne Radio-Code ausführen!
